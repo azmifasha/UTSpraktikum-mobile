@@ -10,7 +10,7 @@ class CustomPageRoute extends PageRouteBuilder {
             const begin = Offset(1.0, 0.0);
             const end = Offset.zero;
             const curve = Curves.easeInOutCubic;
-            
+
             // Slide animation
             var slideTween = Tween(begin: begin, end: end).chain(
               CurveTween(curve: curve),

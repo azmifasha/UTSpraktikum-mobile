@@ -20,7 +20,8 @@ class AuthProvider with ChangeNotifier {
       // If no users exist yet, create a demo user to make testing easier.
       final usersListJson = prefs.getStringList(_usersListKey) ?? [];
       if (usersListJson.isEmpty) {
-        final demoUser = User(username: 'test', password: '123456', name: 'Demo User');
+        final demoUser =
+            User(username: 'test', password: '123456', name: 'Demo User');
         usersListJson.add(json.encode(demoUser.toJson()));
         await prefs.setStringList(_usersListKey, usersListJson);
         debugPrint('Demo user created: test / 123456');
@@ -39,14 +40,15 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  Future<String?> register(String username, String password, {String? name}) async {
+  Future<String?> register(String username, String password,
+      {String? name}) async {
     _isLoading = true;
     notifyListeners();
 
     try {
       final prefs = await SharedPreferences.getInstance();
       final usersListJson = prefs.getStringList(_usersListKey) ?? [];
-      
+
       // Check if username already exists
       for (String userJson in usersListJson) {
         final user = User.fromJson(json.decode(userJson));

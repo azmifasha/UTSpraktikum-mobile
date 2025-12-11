@@ -28,56 +28,85 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFDFF7E3),
       body: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Theme.of(context).primaryColor.withOpacity(0.1),
-                Theme.of(context).scaffoldBackgroundColor,
-              ],
-            ),
-          ),
+        child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(24.0),
             child: Form(
               key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.mosque_rounded,
-                    size: 80,
-                    color: Color(0xFF43A047),
+                  const SizedBox(height: 40),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 10,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.mosque_rounded,
+                      size: 60,
+                      color: Color(0xFF4CAF50),
+                    ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   const Text(
                     'Amal Checklist',
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
+                      color: Color(0xFF2E7D32),
                       letterSpacing: 1,
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  const SizedBox(height: 8),
                   const Text(
                     'Catat & Pantau Ibadah Harianmu',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey,
+                      color: Color(0xFF333333),
                     ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 48),
                   TextFormField(
                     controller: _usernameController,
-                    decoration: const InputDecoration(
+                    keyboardType: TextInputType.text,
+                    textInputAction: TextInputAction.next,
+                    style: const TextStyle(color: Color(0xFF333333)),
+                    decoration: InputDecoration(
                       labelText: 'Username',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.person),
+                      labelStyle: const TextStyle(color: Color(0xFF2E7D32)),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Color(0xFF4CAF50)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey[300]!),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                            color: Color(0xFF4CAF50), width: 2),
+                      ),
+                      prefixIcon:
+                          const Icon(Icons.person, color: Color(0xFF4CAF50)),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 16),
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -89,15 +118,35 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _passwordController,
+                    keyboardType: TextInputType.visiblePassword,
+                    textInputAction: TextInputAction.done,
+                    style: const TextStyle(color: Color(0xFF333333)),
                     decoration: InputDecoration(
                       labelText: 'Password',
-                      border: const OutlineInputBorder(),
-                      prefixIcon: const Icon(Icons.lock),
+                      labelStyle: const TextStyle(color: Color(0xFF2E7D32)),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Color(0xFF4CAF50)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey[300]!),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                            color: Color(0xFF4CAF50), width: 2),
+                      ),
+                      prefixIcon:
+                          const Icon(Icons.lock, color: Color(0xFF4CAF50)),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword
                               ? Icons.visibility_off
                               : Icons.visibility,
+                          color: const Color(0xFF4CAF50),
                         ),
                         onPressed: () {
                           setState(() {
@@ -105,6 +154,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           });
                         },
                       ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 16),
                     ),
                     obscureText: _obscurePassword,
                     validator: (value) {
@@ -114,12 +165,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Consumer<AuthProvider>(
                     builder: (context, auth, child) {
                       if (auth.isLoading) {
                         return const Center(
-                          child: CircularProgressIndicator(),
+                          child: Padding(
+                            padding: EdgeInsets.all(16.0),
+                            child: CircularProgressIndicator(
+                              color: Color(0xFF4CAF50),
+                            ),
+                          ),
                         );
                       }
                       return Column(
@@ -132,12 +188,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                   _usernameController.text,
                                   _passwordController.text,
                                 );
-                                
+
                                 if (!mounted) return;
-                                
+
                                 if (error != null) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text(error)),
+                                    SnackBar(
+                                      content: Text(error),
+                                      backgroundColor: Colors.red,
+                                    ),
                                   );
                                 } else {
                                   Navigator.of(context).pushReplacement(
@@ -148,27 +207,56 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                               }
                             },
-                            child: const Padding(
-                              padding: EdgeInsets.all(16.0),
-                              child: Text('LOGIN'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF4CAF50),
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              elevation: 3,
+                            ),
+                            child: const Text(
+                              'MASUK',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 16),
-                          TextButton(
+                          OutlinedButton(
                             onPressed: () {
-                              Navigator.push(
-                                context,
+                              Navigator.of(context).push(
                                 CustomPageRoute(
                                   page: const RegisterScreen(),
                                 ),
                               );
                             },
-                            child: const Text('Belum punya akun? Daftar disini'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFF4CAF50),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              side: const BorderSide(
+                                  color: Color(0xFF4CAF50), width: 2),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              'DAFTAR AKUN BARU',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1,
+                              ),
+                            ),
                           ),
                         ],
                       );
                     },
                   ),
+                  const SizedBox(height: 40),
                 ],
               ),
             ),

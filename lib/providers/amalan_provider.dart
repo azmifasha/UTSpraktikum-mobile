@@ -5,47 +5,77 @@ import '../models/database_helper.dart';
 class AmalanProvider with ChangeNotifier {
   final DatabaseHelper _databaseHelper = DatabaseHelper();
   List<Amalan> _amalanList = [];
-  
+  bool _isToggling = false;
+
   List<Amalan> get amalanList => _amalanList;
 
   /// Weekly summary cache: key = weekday short name (Mon, Tue...), value = { 'completed': int, 'total': int }
   Map<String, Map<String, int>> _weeklySummary = {};
   Map<String, Map<String, int>> get weeklySummary => _weeklySummary;
-  
-  Future<void> loadAmalanHariIni() async {
+
+  Future<void> loadAmalanHariIni({bool skipWeeklySummary = false}) async {
     _amalanList = await _databaseHelper.getAmalanHariIni();
     notifyListeners();
-    // refresh weekly summary after loading today's items
-    await loadWeeklySummary();
+    // refresh weekly summary after loading today's items (optional)
+    if (!skipWeeklySummary) {
+      await loadWeeklySummary();
+    }
   }
 
   Future<void> addAmalan(Amalan amalan) async {
     await _databaseHelper.insertAmalan(amalan);
-    await loadAmalanHariIni();
+    // Skip weekly summary for better performance, will be loaded from home screen
+    await loadAmalanHariIni(skipWeeklySummary: true);
   }
 
   Future<void> toggleAmalan(Amalan amalan) async {
-    final updatedAmalan = Amalan(
-      id: amalan.id,
-      nama: amalan.nama,
-      isCompleted: !amalan.isCompleted,
-      catatan: amalan.catatan,
-      kategori: amalan.kategori,
-      tanggal: amalan.tanggal,
-    );
-    
-    await _databaseHelper.updateAmalan(updatedAmalan);
-    await loadAmalanHariIni();
+    // Prevent double-click/multiple toggles
+    if (_isToggling) return;
+
+    _isToggling = true;
+
+    // Optimistic update for instant UI feedback
+    final index = _amalanList.indexWhere((a) => a.id == amalan.id);
+    if (index != -1) {
+      _amalanList[index] = Amalan(
+        id: amalan.id,
+        nama: amalan.nama,
+        isCompleted: !amalan.isCompleted,
+        catatan: amalan.catatan,
+        kategori: amalan.kategori,
+        tanggal: amalan.tanggal,
+      );
+      notifyListeners();
+    }
+
+    try {
+      final updatedAmalan = Amalan(
+        id: amalan.id,
+        nama: amalan.nama,
+        isCompleted: !amalan.isCompleted,
+        catatan: amalan.catatan,
+        kategori: amalan.kategori,
+        tanggal: amalan.tanggal,
+      );
+
+      await _databaseHelper.updateAmalan(updatedAmalan);
+      // Skip weekly summary refresh on toggle for better performance
+      await loadAmalanHariIni(skipWeeklySummary: true);
+    } finally {
+      _isToggling = false;
+    }
   }
 
   Future<void> updateAmalan(Amalan amalan) async {
     await _databaseHelper.updateAmalan(amalan);
-    await loadAmalanHariIni();
+    // Skip weekly summary for performance
+    await loadAmalanHariIni(skipWeeklySummary: true);
   }
 
   Future<void> deleteAmalan(int id) async {
     await _databaseHelper.deleteAmalan(id);
-    await loadAmalanHariIni();
+    // Skip weekly summary for performance
+    await loadAmalanHariIni(skipWeeklySummary: true);
   }
 
   double getProgress() {

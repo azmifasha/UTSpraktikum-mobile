@@ -5,6 +5,10 @@ import 'providers/theme_provider.dart';
 import 'providers/auth_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/register_screen.dart';
+import 'screens/add_amalan_screen.dart';
+import 'screens/hadis_screen.dart';
+import 'screens/profile_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +38,8 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     // call checkLoginStatus once and keep the future so FutureBuilder doesn't restart on every build
-    _initFuture = Provider.of<AuthProvider>(context, listen: false).checkLoginStatus();
+    _initFuture =
+        Provider.of<AuthProvider>(context, listen: false).checkLoginStatus();
   }
 
   @override
@@ -44,6 +49,12 @@ class _MyAppState extends State<MyApp> {
         return MaterialApp(
           title: 'Amal Checklist',
           theme: themeProvider.currentTheme,
+          routes: {
+            '/hadis': (context) => const HadisScreen(),
+            '/register': (context) => const RegisterScreen(),
+            '/add-amalan': (context) => const AddAmalanScreen(),
+            '/profile': (context) => const ProfileScreen(),
+          },
           home: FutureBuilder(
             future: _initFuture,
             builder: (context, snapshot) {
@@ -75,7 +86,8 @@ class _MyAppState extends State<MyApp> {
                         ElevatedButton(
                           onPressed: () {
                             setState(() {
-                              _initFuture = Provider.of<AuthProvider>(context, listen: false)
+                              _initFuture = Provider.of<AuthProvider>(context,
+                                      listen: false)
                                   .checkLoginStatus();
                             });
                           },
@@ -87,7 +99,9 @@ class _MyAppState extends State<MyApp> {
                 );
               }
 
-              return authProvider.isLoggedIn ? const HomeScreen() : const LoginScreen();
+              return authProvider.isLoggedIn
+                  ? const HomeScreen()
+                  : const LoginScreen();
             },
           ),
         );
@@ -95,3 +109,4 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
+ 

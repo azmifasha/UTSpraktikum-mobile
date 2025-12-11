@@ -25,45 +25,57 @@ class ThemeProvider with ChangeNotifier {
   }
 
   ThemeData get currentTheme => _isDarkMode ? _darkTheme : _light_theme;
-  // Custom green theme
-  static const Color _lightPrimary = Color(0xFF4CAF50); // button green
-  static const Color _lightSecondary = Color(0xFF2E7D32); // main text green
-  static const Color _lightBackground = Color(0xFFDFF7E3); // light green background
+  // Beautiful green gradient theme - dark to soft
+  static const Color _lightPrimary = Color(0xFF2F9E44); // Forest green (dark)
+  static const Color _lightSecondary = Color(0xFF51CF66); // Fresh green
+  static const Color _lightTertiary = Color(0xFF8CE99A); // Soft mint
+  static const Color _lightBackground =
+      Color(0xFFEBFBEE); // Very soft green tint
+  static const Color _lightSurface = Color(0xFFFFFFFF); // Pure white
 
   ThemeData get _light_theme => ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           seedColor: _lightPrimary,
           brightness: Brightness.light,
-        ).copyWith(secondary: _lightSecondary),
+        ).copyWith(
+          primary: _lightPrimary,
+          secondary: _lightSecondary,
+          surface: _lightSurface,
+          tertiary: _lightTertiary,
+        ),
         scaffoldBackgroundColor: _lightBackground,
-        textTheme: TextTheme(
-          bodyLarge: TextStyle(color: Color(0xFF333333)),
-          bodyMedium: TextStyle(color: Color(0xFF333333)),
-          titleLarge: TextStyle(color: Color(0xFF2E7D32)),
-          titleMedium: TextStyle(color: Color(0xFF2E7D32)),
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(color: Color(0xFF1F2937)),
+          bodyMedium: TextStyle(color: Color(0xFF374151)),
+          titleLarge:
+              TextStyle(color: Color(0xFF2F9E44), fontWeight: FontWeight.bold),
+          titleMedium:
+              TextStyle(color: Color(0xFF2B8A3E), fontWeight: FontWeight.w600),
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: _lightPrimary,
           foregroundColor: Colors.white,
           elevation: 0,
+          centerTitle: true,
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: _lightPrimary,
             foregroundColor: Colors.white,
-            elevation: 4,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            elevation: 2,
+            shadowColor: _lightPrimary.withOpacity(0.5),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
             ),
           ),
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
             ),
           ),
         ),
@@ -71,73 +83,94 @@ class ThemeProvider with ChangeNotifier {
           filled: true,
           fillColor: Colors.white,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: _lightPrimary),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: Colors.grey[200]!),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey[300]!),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: Colors.grey[200]!),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: _lightPrimary, width: 2),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: _lightPrimary, width: 2),
           ),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         ),
-        // Use cardColor to control Card appearance (avoid CardTheme type mismatch)
-        cardColor: Colors.white.withOpacity(0.95),
+        cardColor: Colors.white,
       );
 
-  // Dark theme uses deeper pastel tones
-  static const Color _darkPrimary = Color(0xFF5B8B7F); // deep sage
-  static const Color _darkBackground = Color(0xFF2A2D3E); // navy slate
+  // Dark theme with green gradient
+  static const Color _darkPrimary = Color(0xFF51CF66); // Bright green
+  static const Color _darkSecondary = Color(0xFF2F9E44); // Forest green
+  static const Color _darkTertiary = Color(0xFF8CE99A); // Soft mint
+  static const Color _darkBackground = Color(0xFF0F172A); // Deep slate
+  static const Color _darkSurface = Color(0xFF1E293B); // Slate surface
 
   final ThemeData _darkTheme = ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: _darkPrimary, brightness: Brightness.dark),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: _darkPrimary,
+      brightness: Brightness.dark,
+    ).copyWith(
+      primary: _darkPrimary,
+      secondary: _darkSecondary,
+      surface: _darkSurface,
+      tertiary: _darkTertiary,
+    ),
     brightness: Brightness.dark,
     scaffoldBackgroundColor: _darkBackground,
+    textTheme: const TextTheme(
+      bodyLarge: TextStyle(color: Color(0xFFE2E8F0)),
+      bodyMedium: TextStyle(color: Color(0xFFCBD5E1)),
+      titleLarge:
+          TextStyle(color: Color(0xFF51CF66), fontWeight: FontWeight.bold),
+      titleMedium:
+          TextStyle(color: Color(0xFF8CE99A), fontWeight: FontWeight.w600),
+    ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF3D4554),
+      backgroundColor: Color(0xFF1E293B),
       foregroundColor: Colors.white,
       elevation: 0,
+      centerTitle: true,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: _darkPrimary,
         foregroundColor: Colors.white,
-        elevation: 4,
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        elevation: 2,
+        shadowColor: _darkPrimary.withOpacity(0.5),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFF353B4D),
+      fillColor: const Color(0xFF334155),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: _darkPrimary.withOpacity(0.9)),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: Color(0xFF475569)),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFF1F2A2A)),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: Color(0xFF475569)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: _darkPrimary.withOpacity(0.95), width: 2),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: _darkPrimary, width: 2),
       ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
     ),
-    cardColor: const Color(0xFF323744),
+    cardColor: const Color(0xFF1E293B),
   );
 }
